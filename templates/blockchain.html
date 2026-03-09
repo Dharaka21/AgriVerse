@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h3 class="mb-4">🔗 Blockchain Ledger</h3>
+
+<table class="table table-bordered table-striped shadow">
+    <thead class="table-dark">
+        <tr>
+            <th>Block ID</th>
+            <th>Order ID</th>
+            <th>Action</th>
+            <th>Previous Hash</th>
+            <th>Current Hash</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for block in blocks %}
+        <tr>
+            <td>{{ block[0] }}</td>
+            <td>{{ block[1] }}</td>
+            <td>{{ block[2] }}</td>
+            <td style="font-size:12px;">{{ block[3] }}</td>
+            <td style="font-size:12px;">{{ block[4] }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<a href="/" class="btn btn-secondary mt-3">Back to Home</a>
+
+{% endblock %}

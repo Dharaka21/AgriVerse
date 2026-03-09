@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h3 class="mb-4">📦 Admin Order Dashboard</h3>
+
+<table class="table table-bordered table-striped shadow">
+    <thead class="table-warning">
+        <tr>
+            <th>Order ID</th>
+            <th>Product ID</th>
+            <th>Buyer</th>
+            <th>Status</th>
+            <th>Payment</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for order in orders %}
+        <tr>
+            <td>{{ order[0] }}</td>
+            <td>{{ order[1] }}</td>
+            <td>{{ order[2] }}</td>
+            <td>
+                <span class="badge bg-info">
+                    {{ order[3] }}
+                </span>
+            </td>
+            <td>
+                {% if order[4] == "Released to Farmer" %}
+                    <span class="badge bg-success">
+                        {{ order[4] }}
+                    </span>
+                {% elif order[4] == "Payment Held" %}
+                    <span class="badge bg-warning text-dark">
+                        {{ order[4] }}
+                    </span>
+                {% else %}
+                    <span class="badge bg-secondary">
+                        {{ order[4] }}
+                    </span>
+                {% endif %}
+            </td>
+            <td>
+                {% if order[4] == "Payment Held" %}
+                    <a href="/release_payment/{{ order[0] }}" 
+                       class="btn btn-sm btn-success">
+                       Release Payment
+                    </a>
+                {% else %}
+                    <span class="text-muted">—</span>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<a href="/" class="btn btn-secondary mt-3">Back to Home</a>
+
+{% endblock %}

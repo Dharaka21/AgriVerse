@@ -1,0 +1,18 @@
+{% for product in products %}
+
+<div class="card mb-3 p-3">
+
+<h5>{{ product.farmer_name }}</h5>
+
+<p>Crop: {{ product.crop }}</p>
+<p>Quantity: {{ product.quantity }} kg</p>
+<p>Price: ₹{{ product.price }}</p>
+<p>Location: {{ product.location }}</p>
+
+<a href="/order/{{ product.id }}" class="btn btn-primary">
+Buy
+</a>
+
+</div>
+
+{% endfor %}

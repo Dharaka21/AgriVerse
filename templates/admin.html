@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h3 class="mb-4">🛡️ Admin Panel — Farmer Verification</h3>
+
+<table class="table table-bordered table-striped shadow">
+    <thead class="table-success">
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Land Size</th>
+            <th>Crop</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for farmer in farmers %}
+        <tr>
+            <td>{{ farmer[0] }}</td>
+            <td>{{ farmer[1] }}</td>
+            <td>{{ farmer[2] }}</td>
+            <td>{{ farmer[3] }}</td>
+            <td>
+                {% if farmer[4] == 1 %}
+                    <span class="badge bg-success">Verified</span>
+                {% else %}
+                    <span class="badge bg-danger">Not Verified</span>
+                {% endif %}
+            </td>
+            <td>
+                {% if farmer[4] == 0 %}
+                    <a href="/verify/{{ farmer[0] }}" class="btn btn-sm btn-primary">
+                        Verify
+                    </a>
+                {% else %}
+                    <span class="text-muted">—</span>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<a href="/" class="btn btn-secondary mt-3">Back to Home</a>
+
+{% endblock %}

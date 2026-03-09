@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h3 class="mb-4">💳 Secure Payment</h3>
+
+<div class="card shadow p-4">
+
+    <p><strong>Order ID:</strong> {{ order_id }}</p>
+    <p><strong>Status:</strong> Payment will be held in escrow until delivery is confirmed.</p>
+
+    <a href="/confirm_payment/{{ order_id }}" 
+       class="btn btn-success">
+       Pay Now
+    </a>
+
+    <a href="/" class="btn btn-secondary ms-2">
+        Cancel
+    </a>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="text-center mt-5">
+
+<h1 class="mb-4">🌾 AgriVerse Marketplace</h1>
+<p class="mb-5">Direct Farmer to Buyer Platform</p>
+
+<div class="row justify-content-center">
+
+<div class="col-md-3">
+<div class="card shadow p-4">
+<h4>👨‍🌾 Farmer</h4>
+<p>Sell crops directly</p>
+
+<a href="/farmer_login" class="btn btn-success mb-2">
+Login
+</a>
+
+<a href="/register" class="btn btn-outline-success">
+Register
+</a>
+
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="card shadow p-4">
+<h4>🛒 Buyer</h4>
+<p>Buy fresh products</p>
+
+<a href="/products" class="btn btn-primary">
+Enter Market
+</a>
+
+</div>
+</div>
+
+</div>
+
+</div>
+
+<div style="position:fixed; bottom:20px; left:20px;">
+<a href="/admin" class="btn btn-dark">
+Admin Panel
+</a>
+</div>
+
+{% endblock %}

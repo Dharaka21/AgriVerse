@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h3>Farmer Login</h3>
+
+<form action="/farmer_login_check" method="POST">
+
+<input type="text" name="name" placeholder="Farmer Name" class="form-control mb-3" required>
+
+<button class="btn btn-success">
+Login
+</button>
+
+</form>
+
+{% endblock %}

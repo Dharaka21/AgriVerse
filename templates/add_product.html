@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h3 class="mb-4">🌾 Add Product</h3>
+
+<div class="card shadow p-4">
+
+<form action="/save_product" method="POST">
+
+<div class="mb-3">
+<label>Farmer Name</label>
+<input type="text" name="name" class="form-control" required>
+</div>
+
+<div class="mb-3">
+<label>Crop</label>
+<input type="text" name="crop" class="form-control" required>
+</div>
+
+<div class="mb-3">
+<label>Phone</label>
+<input type="text" name="phone" class="form-control" required>
+</div>
+
+<div class="mb-3">
+<label>Location</label>
+<input type="text" name="location" class="form-control" required>
+</div>
+
+<div class="mb-3">
+<label>Quantity (kg)</label>
+<input type="number" name="quantity" class="form-control" required>
+</div>
+
+<button class="btn btn-success">
+Submit Product
+</button>
+
+</form>
+
+</div>
+
+{% endblock %}
